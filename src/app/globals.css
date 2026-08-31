@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #1b1712;
+  --ink-soft: #322a20;
+  --paper: #f6f1e6;
+  --paper-dim: #ece3d1;
+  --gold: #c79a3e;
+  --gold-bright: #e0b563;
+  --burgundy: #7a2432;
+  --burgundy-bright: #9c3243;
+  --line: rgba(27, 23, 18, 0.16);
+  --line-on-ink: rgba(246, 241, 230, 0.18);
+
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-space-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- Type utilities ---------- */
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* ---------- Ticket / stub signature element ---------- */
+/* Perforation edge used across service + event "ticket" cards */
+
+.ticket {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.ticket-stub {
+  position: relative;
+  border-right: 1.5px dashed var(--line);
+}
+
+.ticket-notch {
+  position: absolute;
+  right: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--notch-bg, var(--paper));
+  z-index: 2;
+}
+
+.ticket-notch.top {
+  top: -9px;
+}
+
+.ticket-notch.bottom {
+  bottom: -9px;
+}
+
+.ticket-dark {
+  --paper: #221c15;
+  --line: var(--line-on-ink);
+  --notch-bg: var(--ink);
+  color: var(--paper);
+}
+
+/* serial-number style tag, like a ticket ID */
+.serial {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+/* dashed rule divider */
+.rule-dash {
+  border-top: 1.5px dashed var(--line);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.9rem 1.6rem;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.btn-gold:hover {
+  background: var(--gold-bright);
+}
+
+.btn-outline {
+  border-color: currentColor;
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-outline-light {
+  border-color: var(--line-on-ink);
+  color: var(--paper);
+}
+
+.btn-outline-light:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* ---------- Reveal on scroll ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Marquee ---------- */
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
